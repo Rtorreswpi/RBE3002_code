@@ -1,0 +1,17 @@
+<launch>
+	<arg name="model" value="burger"/>
+	<include file="$(find turtlebot3_gazebo)/launch/turtlebot3_empty_world.launch">
+	</include>
+	
+	
+	<include file="$(find turtlebot3_bringup)/launch/turtlebot3_remote.launch">
+	<arg name="model" value="burger"/>
+	</include>
+
+	<node name="broadcaster" pkg="tf" type="static_transform_publisher" args="0 0 0 0 0 0 /map /odom 100"/>
+	
+	<node name="map_server" pkg="map_server" type="map_server" args="$(find lab3)/maps/map.yaml"/>
+	
+
+	<node name="rviz" pkg="rviz" type="rviz" args="-d $(find lab3)/rviz/rbe3002_lab3.rviz"/>
+</launch>

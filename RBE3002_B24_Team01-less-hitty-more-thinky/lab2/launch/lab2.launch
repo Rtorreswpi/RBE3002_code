@@ -1,0 +1,20 @@
+<launch>
+        <arg name="startSim" default="true"/>
+        <!-- if sim-->
+        <group if="$(arg startSim)">
+            <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_empty_world.launch">
+                <arg name="model" value="burger"/>
+            </include>
+            <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_gazebo_rviz.launch">
+                <arg name="model" value="burger"/>
+            </include>
+        </group>
+        <!-- if not sim-->
+        <group unless="$(arg startSim)">
+            <include file="$(find turtlebot3_bringup)/launch/turtlebot3_model.launch"></include>
+            <machine name="mario" address="mario.dyn.wpi.edu" default="true" user="ubuntu" password="turtlebot"/>
+            <include file="$(find turtlebot3_bringup)/launch/turtlebot3_robot.launch"></include>
+        </group>
+        <!-- Start lab2 node-->
+        <node pkg="lab2" name="lab2" type="lab2.py" required="true"/>
+</launch>
